@@ -21,7 +21,7 @@ export default function Hero() {
             ))}
           </div>
           <div key={audiencia} className="entra">
-            <h2 className="bajada">{audiencia === 'padres' ? 'Ayuda a tu hijo a elegir qué estudiar después del colegio' : '¿Seguir, cambiar de carrera o trasladarte?'}</h2>
+            <h2 className="bajada">{audiencia === 'padres' ? 'Ayuda a tu hijo a elegir qué carrera profesional estudiar' : '¿Seguir, cambiar de carrera o trasladarte?'}</h2>
             <p className="max-w-[38rem] text-[1.12rem] text-tinta-suave">{audiencias[audiencia].bajada}</p>
             <a href="#guias" className="mt-4 inline-block font-extrabold text-mate-oscuro underline underline-offset-4">Explorar las guías para elegir carrera ↓</a>
           </div>

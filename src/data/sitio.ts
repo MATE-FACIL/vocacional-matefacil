@@ -37,7 +37,7 @@ export const audiencias: Record<Audiencia, {
 }> = {
   padres: {
     boton: 'Soy padre o madre',
-    bajada: 'En cuatro sesiones con un psicólogo colegiado, tu hijo descubre qué carreras encajan con él, las verifica con información real y sale con un plan principal y dos alternativas.',
+    bajada: 'En cuatro sesiones con un psicólogo colegiado, tu hijo descubre qué carreras encajan con él, las verifica con información real y sale con un plan integral con alternativas claras de estudio.',
     tituloDudas: 'Lo que se pregunta toda familia antes de postular',
     dudas: [
       { p: '¿Y si elige mal?', r: 'Compara sus intereses, habilidades y valores con cinco a ocho carreras reales antes de quedarse con tres finalistas.', sesion: 'Se trabaja en las sesiones 2 y 3' },
@@ -47,7 +47,7 @@ export const audiencias: Record<Audiencia, {
   },
   jovenes: {
     boton: 'Soy estudiante o egresado',
-    bajada: '¿Terminaste el colegio o estás en primer año y dudas? En cuatro sesiones con un psicólogo colegiado comparas seguir, cambiar o trasladarte, y sales con un plan principal y dos alternativas.',
+    bajada: '¿Terminaste el colegio o estás en primer año de estudios? Tienes dudas. En cuatro sesiones con un psicólogo colegiado compara si seguir, cambiar o trasladarte de carrera, y sales con un plan integral con alternativas claras de estudio.',
     tituloDudas: 'Lo que te preguntas cuando la carrera no convence',
     dudas: [
       { p: '¿Sigo, cambio o me traslado?', r: 'Primero se revisa el motivo de la duda. Después pones las tres salidas lado a lado, con lo que ganas y lo que cuesta cada una.', sesion: 'Se trabaja en las sesiones 1 y 4' },
@@ -135,7 +135,7 @@ export const areas = [
   { id: 'ingenieria', nombre: 'Ingeniería', color: '#2f80ed', icono: 'engranaje', carreras: ['Sistemas', 'Civil', 'Industrial', 'Mecatrónica'] },
   { id: 'negocios', nombre: 'Negocios', color: '#f7941d', icono: 'grafico', carreras: ['Administración', 'Contabilidad', 'Economía', 'Marketing'] },
   { id: 'arte', nombre: 'Arte y diseño', color: '#8e44ad', icono: 'pincel', carreras: ['Arquitectura', 'Diseño gráfico', 'Audiovisual', 'Música'] },
-  { id: 'sociedad', nombre: 'Sociedad', color: '#0e9e9a', icono: 'balanza', carreras: ['Derecho', 'Comunicaciones', 'Trabajo social', 'Turismo'] },
+  { id: 'sociedad', nombre: 'Sociales', color: '#0e9e9a', icono: 'balanza', carreras: ['Derecho', 'Comunicaciones', 'Trabajo social', 'Turismo'] },
   { id: 'educacion', nombre: 'Educación', color: '#2bb673', icono: 'libro', carreras: ['Educación inicial', 'Primaria', 'Matemática', 'Idiomas'] },
 ] as const;
 
