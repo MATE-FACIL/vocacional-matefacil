@@ -1,15 +1,16 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
-import { enlacesAcademia, entregables, faqs, metodo, navegacion, planes, sesiones, sitio, whatsappLink } from '@/data/sitio';
+import { enlacesAcademia, entregables, faqs, metodo, navegacion, planes, sesiones, sitio, whatsappLink, whatsappPlan } from '@/data/sitio';
 import BotonSeparar from './BotonSeparar';
 import Dibujo from './Dibujo';
 import Icono from './Icono';
 
 const tono: Record<string, string> = { explorer: '#2bb673', innovator: '#2f80ed', creator: '#f7941d', future: '#8e44ad', mate: '#0e9e9a' };
+const ordinales = ['1ra', '2da', '3ra', '4ta'];
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
 export function Cinta() {
-  const items = ['Google Meet o presencial', 'Psicólogo colegiado', 'Informe firmado', 'Plan A, B y C', 'Fuentes oficiales', 'Seguimiento a los 3 y 6 meses'];
+  const items = ['Virtual por Google Meet o Zoom', 'Psicólogo colegiado', 'Informe firmado', 'Plan A, B y C', 'Fuentes oficiales', 'Seguimiento a los 3 y 6 meses'];
   return (
     <div className="overflow-hidden bg-amarillo py-3.5">
       <div className="cinta flex w-max font-display text-xl font-extrabold">
@@ -37,6 +38,7 @@ export function Sesiones() {
           {sesiones.map((s, i) => (
             <li key={s.n} data-ap style={vars({ '--d': i, '--t': tono[s.color] })}>
               <article className="borde tarjeta flex h-full flex-col overflow-hidden rounded-3xl bg-white">
+                <p className="px-5 pt-4 font-display text-2xl font-extrabold" style={{ color: tono[s.color] }}>{ordinales[i]} Sesión</p>
                 <div className="escena"><Dibujo nombre={s.nombre.toLowerCase()} /></div>
                 <div className="flex grow flex-col p-5 pt-0">
                   <span className="numero" aria-hidden="true">{s.n}</span>
@@ -162,7 +164,7 @@ export function Metodo() {
           <Icono nombre="flecha" className="mx-auto size-10 rotate-90 text-amarillo lg:hidden" />
           <div data-ap="pop" style={vars({ '--d': 3 })} className="rounded-3xl bg-amarillo px-6 pt-4 pb-6 text-center text-[#16213a]">
             <Dibujo nombre="podio" className="mx-auto w-full max-w-64 overflow-hidden! border-b-[3px] border-[#16213a]" />
-            <p className="mt-4 font-display text-[1.9rem] leading-none font-extrabold">Tres finalistas</p>
+            <p className="mt-4 font-display text-[1.9rem] leading-none font-extrabold">Tres carreras finalistas</p>
             <p className="mt-2 leading-snug">y una matriz de decisión para compararlas</p>
           </div>
         </div>
@@ -187,7 +189,8 @@ export function Planes() {
       <div className="contenedor">
         <div data-ap className="mx-auto max-w-3xl text-center">
           <h2 className="titulo">Elige el acompañamiento que tu familia necesita</h2>
-          <p className="mt-4 text-[1.1rem] text-tinta-suave">Todos los planes incluyen evaluación psicológica e informe firmado. Separas con S/ {sitio.separacion} y se descuentan del total.</p>
+          <p className="mt-4 text-[1.1rem] text-tinta-suave">Todos los planes incluyen evaluación psicológica e informe firmado.</p>
+          <p className="mt-5 inline-block rounded-2xl bg-amarillo px-6 py-3 font-display text-[1.9rem] leading-tight font-extrabold text-[#16213a] shadow-[4px_4px_0_#c0264f]">Separas con S/ {sitio.separacion.toFixed(2)} y se descuentan del total.</p>
         </div>
         <div className="mt-14 grid gap-7 lg:mt-20 lg:grid-cols-3 lg:gap-5">
           {planes.map((p, i) => (
@@ -203,10 +206,16 @@ export function Planes() {
               <ul className="my-6 grid gap-2.5 border-t border-tinta/10 pt-5 text-[.98rem] leading-snug">
                 {p.incluye.map((x) => <li key={x} className="flex gap-2.5"><Icono nombre="check" className="mt-0.5 size-5 text-mate-oscuro" />{x}</li>)}
               </ul>
+              {p.ficha && (
+                <dl className="mb-6 grid gap-3 rounded-2xl bg-suave p-4 text-[.92rem] leading-snug">
+                  {p.ficha.map(([k, v]) => (
+                    <div key={k}><dt className="font-extrabold">{k}</dt><dd className="text-tinta-suave">{v}</dd></div>
+                  ))}
+                </dl>
+              )}
               {p.nota && <p className="mb-5 rounded-2xl bg-suave p-3.5 text-[.9rem] leading-snug">{p.nota}</p>}
               <div className="mt-auto">
-                <BotonSeparar plan={p.id} className={`w-full ${p.recomendado ? 'bg-rosa py-4! text-[1.05rem] text-white' : 'bg-white'}`}>Separar {p.nombre}</BotonSeparar>
-                <p className="mt-3.5 text-[.88rem] leading-snug text-tinta-suave">{p.pago}</p>
+                <a href={whatsappPlan(p.nombre, p.precio)} target="_blank" rel="noopener" className="btn w-full bg-rosa py-4! text-[1.05rem] text-white">Separar {p.nombre}</a>
               </div>
             </article>
           ))}

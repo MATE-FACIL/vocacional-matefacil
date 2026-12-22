@@ -123,7 +123,7 @@ export default function Navbar({ base = '', actual }: { base?: string; actual?: 
               ))}
             </div>
             <div className="grid gap-2.5">
-              <button type="button" onClick={irAlFormulario} className="btn bg-rosa py-4 text-lg text-white">Separa tu cupo con S/ {sitio.separacion}</button>
+              <button type="button" onClick={irAlFormulario} className="btn bg-rosa py-4 text-lg text-white">Separa tu cupo con S/ {sitio.separacion.toFixed(2)}</button>
               <a href={whatsappLink()} target="_blank" rel="noopener" className="btn bg-white"><Icono nombre="whatsapp" /> Pregunta por WhatsApp</a>
             </div>
             <div>

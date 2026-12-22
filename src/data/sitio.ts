@@ -5,12 +5,16 @@ export const sitio = {
   url: 'https://vocacional.matefacilacademy.org',
   academiaUrl: 'https://matefacilacademy.org',
   // WhatsApp en formato internacional, sin "+" ni espacios (el mismo de la web principal)
-  whatsapp: '51922005096',
+  whatsapp: '51992005096',
   separacion: 50,
 };
 
 export const whatsappLink = (texto = 'Hola, vengo de la web de Orientación Vocacional de Mate Fácil y quiero más información.') =>
   `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(texto)}`;
+
+// Botones «Separar» de los planes: van directo al WhatsApp
+export const whatsappPlan = (nombre: string, precio: number) =>
+  `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(`Hola, quiero separar mi cupo en el ${nombre} (S/ ${precio}) de Orientación Vocacional.`)}`;
 
 export const navegacion = [
   { id: 'sesiones', label: 'Las 4 sesiones' },
@@ -104,26 +108,43 @@ export type PlanId = 'brujula' | 'ruta' | 'ruta-plus';
 
 export const planes: {
   id: PlanId; nombre: string; precio: number; sesiones: string; detalle: string; para: string;
-  color: string; recomendado?: boolean; pago: string; incluye: string[]; nota?: string;
+  color: string; recomendado?: boolean; pago: string; incluye: string[]; nota?: string; ficha: [string, string][];
 }[] = [
   {
-    id: 'brujula', nombre: 'Plan Brújula', precio: 420, sesiones: '3 sesiones', detalle: '120, 120 y 90 minutos', color: 'innovator',
-    para: 'Para quien ya tiene opciones claras y quiere confirmarlas.',
+    id: 'brujula', nombre: 'Plan Brújula', precio: 420, sesiones: '3 sesiones', detalle: '120, 120 y 90 minutos (cinco horas y media en total)', color: 'innovator',
+    para: 'Su hijo ya tiene opciones claras y quiere confirmarlas.',
     pago: 'Saldo de S/ 370 después de la separación.',
     incluye: ['Informe psicológico firmado', 'Ranking y fichas de carreras', 'Exploración como tarea en casa', 'Plan A, B y C', 'Seguimiento a los 3 y 6 meses'],
-    nota: 'Requiere 45 puntos o más en el cuestionario de preparación de la sesión 1 y ningún ítem de alerta. La familia participa en las sesiones 1 y 3. Si necesita más acompañamiento, puede pasar al Plan Ruta pagando solo la diferencia.',
+    ficha: [
+      ['¿Cómo se investigan las carreras?', 'El estudiante lo hace en casa, como tarea'],
+      ['¿Cuándo participan los padres?', 'Sesión 3'],
+      ['Si la primera opción no resulta', 'No incluye sesión adicional'],
+      ['Requisito', 'Que el cuestionario de la sesión 1 muestre que está listo para decidir'],
+    ],
   },
   {
-    id: 'ruta', nombre: 'Plan Ruta', precio: 550, sesiones: '4 sesiones', detalle: '90, 120, 90 y 90 minutos', color: 'mate', recomendado: true,
-    para: 'Para la mayoría de estudiantes. Es el proceso completo.',
+    id: 'ruta', nombre: 'Plan Ruta', precio: 550, sesiones: '4 sesiones', detalle: '90, 120, 90 y 90 minutos (seis horas y media en total)', color: 'mate', recomendado: true,
+    para: 'Su hijo todavía duda o quiere comparar carreras con ayuda. Es el plan indicado para la mayoría.',
     pago: 'Saldo de S/ 500 antes de la sesión 1, o en dos partes de S/ 250 (antes de la sesión 1 y antes de la sesión 3).',
     incluye: ['Informe psicológico firmado', 'Ranking y fichas de carreras', 'Exploración guiada en sesión', 'Plan A, B y C', 'Seguimiento a los 3 y 6 meses'],
+    ficha: [
+      ['¿Cómo se investigan las carreras?', 'En una sesión, junto con el psicólogo'],
+      ['¿Cuándo participan los padres?', 'Sesión 1 y sesión 4'],
+      ['Si la primera opción no resulta', 'No incluye sesión adicional'],
+      ['Requisito', 'Ninguno'],
+    ],
   },
   {
-    id: 'ruta-plus', nombre: 'Plan Ruta Plus', precio: 690, sesiones: '4 sesiones y 1 de replanteo', detalle: '90, 120, 90 y 90 minutos, más una breve', color: 'future',
-    para: 'Para familias que quieren compañía durante la postulación.',
+    id: 'ruta-plus', nombre: 'Plan Ruta Plus', precio: 690, sesiones: '4 sesiones y 1 sesión breve adicional', detalle: 'Igual que el Plan Ruta, más la sesión breve', color: 'future',
+    para: 'Su familia quiere apoyo también durante la postulación.',
     pago: 'Saldo de S/ 640 después de la separación.',
     incluye: ['Todo lo del Plan Ruta', 'Una sesión breve incluida para activar el plan B o C', 'La familia puede participar en el replanteo'],
+    ficha: [
+      ['¿Cómo se investigan las carreras?', 'En una sesión, junto con el psicólogo'],
+      ['¿Cuándo participan los padres?', 'Sesión 1, sesión 4 y sesión breve si hace falta'],
+      ['Si la primera opción no resulta', 'Incluye la sesión breve para pasar a la segunda o tercera opción'],
+      ['Requisito', 'Ninguno'],
+    ],
   },
 ];
 
@@ -140,11 +161,11 @@ export const areas = [
 ] as const;
 
 export const faqs = [
-  { p: '¿Cuánto cuesta la orientación vocacional en Mate Fácil Academy?', r: 'El Plan Brújula cuesta S/ 420 por tres sesiones y requiere una evaluación inicial de preparación. Ruta cuesta S/ 550 por cuatro sesiones y Ruta Plus, S/ 690 con una sesión breve adicional de replanteo. La separación de S/ 50 se descuenta del total.' },
-  { p: '¿En qué se diferencia de un test vocacional gratis?', r: 'Un test en línea entrega una lista de áreas en unos minutos y sirve para empezar a pensar. El programa suma entrevista, pruebas estandarizadas, revisión de carreras en fuentes oficiales y una decisión acompañada, con informe firmado por un psicólogo colegiado.' },
-  { p: '¿Las sesiones son virtuales o presenciales?', r: 'Puedes hacerlas por Google Meet (Zoom es opcional) o de forma presencial. Elige tu preferencia en el formulario y coordinamos horarios por WhatsApp.' },
-  { p: '¿Cuánto dura todo el proceso?', r: 'Las tres primeras sesiones van con una semana de intervalo y la cuarta, entre una y dos semanas después de la tercera. En total son de tres a cuatro semanas y seis horas y media de atención directa en el Plan Ruta.' },
-  { p: '¿Cómo funciona la separación de S/ 50?', r: 'Reserva el cupo y se descuenta del precio total del plan. Antes de que pagues te enviamos por WhatsApp las condiciones por escrito: plazo para el saldo y qué ocurre con la separación si decides no continuar.' },
+  { p: '¿Cuánto cuesta la orientación vocacional en Mate Fácil Academy?', r: 'El Plan Brújula cuesta S/ 420 por tres sesiones y requiere una evaluación inicial de preparación. Ruta cuesta S/ 550 por cuatro sesiones y Ruta Plus, S/ 690 con una sesión breve adicional de replanteo. La separación de S/ 50.00 se descuenta del total.' },
+  { p: '¿En qué se diferencia de un test vocacional gratis?', r: 'Un test en línea entrega una lista de áreas en unos minutos y sirve para empezar a pensar. El programa de orientación vocacional de Mate Fácil Academy incluye entrevista, pruebas estandarizadas y todo lo que viene después.' },
+  { p: '¿Las sesiones son virtuales o presenciales?', r: 'Por ahora son virtuales, por Google Meet o Zoom. Por el momento no hay sesiones presenciales. Coordinamos los horarios por WhatsApp.' },
+  { p: '¿Cuánto dura todo el proceso?', r: 'Todo el proceso dura alrededor de un mes, de tres a cuatro semanas. Las tres primeras sesiones son una por semana, y la cuarta llega una o dos semanas después de la tercera. En el Plan Ruta son unas seis horas y media de atención directa.' },
+  { p: '¿Cómo funciona la separación de S/ 50.00?', r: 'Con S/ 50.00 reservas tu cupo. Ese monto no es un descuento: se descuenta del precio total del plan. Antes de que pagues te enviamos por WhatsApp las condiciones por escrito: plazo para el saldo y qué ocurre con la separación si decides no continuar.' },
   { p: '¿Cuándo participan los padres?', r: 'En la sesión 1, al inicio y al cierre, y en la segunda parte de la sesión final, cuando se entrega el informe y se arma el plan. Si el joven es mayor de edad, la participación de la familia se acuerda con él.' },
   { p: '¿Quién atiende las sesiones?', r: 'Un psicólogo colegiado. Puedes pedirnos su nombre y número de colegiatura por WhatsApp antes de separar tu cupo.' },
   { p: '¿Qué pasa si mi hijo sigue con dudas al terminar?', r: 'El plan incluye alternativas B y C por escrito, y hay un contacto de seguimiento a los tres y a los seis meses. Con el Plan Ruta Plus también tienes una sesión breve para replantear.' },

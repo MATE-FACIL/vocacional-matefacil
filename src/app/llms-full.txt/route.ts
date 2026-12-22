@@ -6,7 +6,7 @@ export function GET(){
  ...Object.values(audiencias).flatMap(a=>[a.bajada,...a.dudas.map(d=>d.p+' '+d.r)]),
  '## Sesiones del Plan Ruta',...sesiones.map(s=>[s.nombre,s.minutos,s.que,s.familia,s.producto].join(' · ')),
  ...[...metodo,...entregables].map(m=>m.t+' — '+m.d),
- '## Planes en Perú',...planes.map(p=>[p.nombre,'S/ '+p.precio,p.sesiones,p.detalle,p.para,p.pago,...p.incluye,p.nota].filter(Boolean).join(' · ')),
+ '## Planes en Perú',...planes.map(p=>[p.nombre,'S/ '+p.precio,p.sesiones,p.detalle,p.para,...p.incluye,p.nota].filter(Boolean).join(' · ')),
  ...faqs.map(f=>'## '+f.p+'\n'+f.r),
  ...guias.flatMap(g=>['# '+g.titulo,sitio.url+'/'+g.slug+'/',g.resumen,...g.pasos.map(([t,p])=>'## '+t+'\n'+p),g.ejercicio]),
  ...fuentes.map(f=>f.join(' — '))];

@@ -17,7 +17,7 @@ export default function BarraMovil() {
   if (!visible) return null;
   return (
     <div className="barra-movil entra fixed inset-x-0 bottom-0 z-40 border-t-[2.5px] border-tinta bg-white p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] sm:hidden">
-      <BotonSeparar className="w-full bg-rosa text-white">Separa tu cupo con S/ {sitio.separacion}</BotonSeparar>
+      <BotonSeparar className="w-full bg-rosa text-white">Separa tu cupo con S/ {sitio.separacion.toFixed(2)}</BotonSeparar>
     </div>
   );
 }

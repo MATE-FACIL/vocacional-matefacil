@@ -5,7 +5,7 @@ import { areas, etapas, planes, sitio, whatsappLink, type PlanId } from '@/data/
 import { usePagina } from './Contexto';
 import Icono from './Icono';
 
-type Errores = Partial<Record<'nombre' | 'etapa' | 'celular', string>>;
+type Errores = Partial<Record<'nombre' | 'alumno' | 'etapa' | 'celular', string>>;
 
 function Aviso({ id, texto }: { id: string; texto?: string }) {
   return texto ? <span id={id} className="mt-1 block text-sm leading-snug font-extrabold text-[#c0264f]">{texto}</span> : null;
@@ -24,8 +24,9 @@ export default function Formulario() {
     const v = (k: string) => String(datos.get(k) ?? '').trim();
     const digitos = v('celular').replace(/\D/g, '');
     const fallos: Errores = {};
-    if (v('nombre').length < 3) fallos.nombre = 'Escribe tu nombre y apellido.';
-    if (!v('etapa')) fallos.etapa = 'Elige la etapa del estudiante.';
+    if (v('nombre').length < 3) fallos.nombre = esFamilia ? 'Escribe el nombre del padre o madre.' : 'Escribe tu nombre y apellido.';
+    if (esFamilia && v('alumno').length < 3) fallos.alumno = 'Escribe el nombre del hijo.';
+    if (!v('etapa')) fallos.etapa = esFamilia ? 'Elige la etapa de tu hijo.' : 'Elige tu etapa.';
     if (digitos.length < 9 || digitos.length > 15) fallos.celular = 'Escribe un celular de 9 dígitos o con código de país.';
     setErrores(fallos);
     const primero = Object.keys(fallos)[0];
@@ -33,14 +34,14 @@ export default function Formulario() {
 
     const interes = areas.find((a) => a.id === area)?.nombre;
     const url = whatsappLink([
-      `Hola, vengo de la web de Orientación Vocacional y quiero separar un cupo con S/ ${sitio.separacion}.`,
+      `Hola, vengo de la web de Orientación Vocacional y quiero separar mi cupo con S/ ${sitio.separacion.toFixed(2)}.`,
       '',
       `Soy: ${esFamilia ? 'padre, madre o apoderado' : 'estudiante o egresado'}`,
       `Nombre: ${v('nombre')}`,
-      `Etapa del estudiante: ${v('etapa')}`,
+      ...(esFamilia ? [`Nombre del hijo: ${v('alumno')}`] : []),
+      `Etapa: ${v('etapa')}`,
       `Celular: ${v('celular')}`,
       `Plan: ${elegido.nombre} (S/ ${elegido.precio})`,
-      `Modalidad: ${v('modalidad')}`,
       ...(interes ? [`Área que le llama la atención: ${interes}`] : []),
     ].join('\n'));
     setEnlace(url);
@@ -50,6 +51,41 @@ export default function Formulario() {
   };
 
   const invalido = (k: keyof Errores) => ({ 'aria-invalid': !!errores[k], 'aria-describedby': errores[k] ? `e-${k}` : undefined });
+
+  const campoNombre = (
+    <label className="block min-w-0">
+      <span className="mb-1 block text-[.9rem] font-extrabold">{esFamilia ? 'Nombre del padre o madre' : 'Tu nombre'}</span>
+      <input id="f-nombre" name="nombre" autoComplete="name" maxLength={80} className="campo" {...invalido('nombre')} />
+      <Aviso id="e-nombre" texto={errores.nombre} />
+    </label>
+  );
+
+  const campoCelular = (
+    <label className="block min-w-0">
+      <span className="mb-1 block text-[.9rem] font-extrabold">{esFamilia ? 'Celular del padre o madre' : 'Celular'}</span>
+      <input id="f-celular" name="celular" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} placeholder="999 999 999" className="campo placeholder:text-tinta-suave/70" {...invalido('celular')} />
+      <Aviso id="e-celular" texto={errores.celular} />
+    </label>
+  );
+
+  const campoAlumno = (
+    <label className="block min-w-0">
+      <span className="mb-1 block text-[.9rem] font-extrabold">Nombre del hijo</span>
+      <input id="f-alumno" name="alumno" maxLength={80} className="campo" {...invalido('alumno')} />
+      <Aviso id="e-alumno" texto={errores.alumno} />
+    </label>
+  );
+
+  const campoEtapa = (
+    <label className="block min-w-0">
+      <span className="mb-1 block text-[.9rem] font-extrabold">{esFamilia ? 'Etapa de estudios de tu hijo' : 'Tu etapa de estudios'}</span>
+      <select id="f-etapa" name="etapa" defaultValue="" className="campo" {...invalido('etapa')}>
+        <option value="" disabled>Elige una</option>
+        {etapas.map((x) => <option key={x}>{x}</option>)}
+      </select>
+      <Aviso id="e-etapa" texto={errores.etapa} />
+    </label>
+  );
 
   return (
     <div id="formulario" className={`borde rounded-3xl bg-white p-5 sm:p-7 ${enlace ? 'shadow-[8px_8px_0_#2bb673]' : 'shadow-[8px_8px_0_#16213a]'}`}>
@@ -69,30 +105,22 @@ export default function Formulario() {
       <form onSubmit={enviar} noValidate hidden={!!enlace} className="grid gap-3.5 [&[hidden]]:hidden">
         <div>
           <h2 className="text-[1.75rem]">Separa tu cupo</h2>
-          <p className="mt-1.5 text-[.95rem] leading-snug text-tinta-suave">Reservas con S/ {sitio.separacion}, que se descuentan del total.</p>
+          <p className="mt-1.5 text-[.95rem] leading-snug text-tinta-suave">Reservas con S/ {sitio.separacion.toFixed(2)}, que se descuentan del precio total.</p>
         </div>
-
-        <label className="block">
-          <span className="mb-1 block text-[.9rem] font-extrabold">{esFamilia ? 'Nombre del padre, madre o apoderado' : 'Tu nombre'}</span>
-          <input id="f-nombre" name="nombre" autoComplete="name" maxLength={80} className="campo" {...invalido('nombre')} />
-          <Aviso id="e-nombre" texto={errores.nombre} />
-        </label>
 
         <div className="grid gap-3.5 min-[420px]:grid-cols-2">
-          <label className="block min-w-0">
-            <span className="mb-1 block text-[.9rem] font-extrabold">{esFamilia ? 'Etapa de tu hijo' : 'Tu etapa'}</span>
-            <select id="f-etapa" name="etapa" defaultValue="" className="campo" {...invalido('etapa')}>
-              <option value="" disabled>Elige una</option>
-              {etapas.map((x) => <option key={x}>{x}</option>)}
-            </select>
-            <Aviso id="e-etapa" texto={errores.etapa} />
-          </label>
-          <label className="block min-w-0">
-            <span className="mb-1 block text-[.9rem] font-extrabold">Celular</span>
-            <input id="f-celular" name="celular" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} placeholder="999 999 999" className="campo placeholder:text-tinta-suave/70" {...invalido('celular')} />
-            <Aviso id="e-celular" texto={errores.celular} />
-          </label>
+          {campoNombre}
+          {campoCelular}
         </div>
+
+        {esFamilia ? (
+          <div className="grid gap-3.5 min-[420px]:grid-cols-2">
+            {campoAlumno}
+            {campoEtapa}
+          </div>
+        ) : (
+          campoEtapa
+        )}
 
         <label className="block">
           <span className="mb-1 block text-[.9rem] font-extrabold">Plan</span>
@@ -101,19 +129,8 @@ export default function Formulario() {
           </select>
         </label>
 
-        <fieldset>
-          <legend className="mb-1 text-[.9rem] font-extrabold">Modalidad</legend>
-          <div className="grid grid-cols-2 gap-2">
-            {['Virtual', 'Presencial'].map((m, i) => (
-              <label key={m} className="relative flex min-h-11 items-center justify-center rounded-xl border-2 border-tinta font-extrabold has-checked:bg-amarillo has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-creator">
-                <input type="radio" name="modalidad" value={m} defaultChecked={i === 0} className="sr-only" />{m}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <p className="text-[.9rem] text-tinta-suave">Antes de pagar, confirma por WhatsApp el plazo del saldo y qué ocurre con los S/ 50 si decides no continuar.</p>
-        <button type="submit"  className="btn mt-1 bg-rosa px-3! py-4! text-[1.08rem] text-white"><Icono nombre="whatsapp" className="size-6" /> Separa tu cupo con S/ {sitio.separacion}</button>
+        <p className="text-[.9rem] text-tinta-suave">Antes de pagar, confirma por WhatsApp el plazo del saldo y qué ocurre con los S/ {sitio.separacion.toFixed(2)} si decides no continuar.</p>
+        <button type="submit" className="btn mt-1 bg-rosa px-3! py-4! text-[1.08rem] text-white"><Icono nombre="whatsapp" className="size-6" /> Separa tu cupo con S/ {sitio.separacion.toFixed(2)}</button>
         <p className="text-center text-[.85rem] leading-snug text-tinta-suave">
           {esFamilia ? 'Se abre WhatsApp con tu mensaje listo. Esta web no guarda tus datos.' : 'Se abre WhatsApp con tu mensaje listo. Si eres menor de edad, complétalo con tu apoderado.'}
         </p>
