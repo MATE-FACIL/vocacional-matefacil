@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "vocacional-mf",
+  // Cuenta de Mate Fácil: evita publicar por error en otra cuenta.
+  "account_id": "ebf436603c9236463e9981686ceceb09",
+  "compatibility_date": "2026-12-01",
+  // Sitio estático (next build con output: "export" → out/) servido por Cloudflare, sin código de Worker.
+  // El formulario va por WhatsApp. Las cabeceras salen de public/_headers.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "vocacional.matefacilacademy.org", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./out",
+    // Igual que trailingSlash en next.config.ts: /test-vocacional -> /test-vocacional/
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
