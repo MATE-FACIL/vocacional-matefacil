@@ -196,7 +196,7 @@ export function Planes() {
         <div data-ap className="mx-auto max-w-3xl text-center">
           <h2 className="titulo">Elige el plan de orientación vocacional que más se adapte a ti</h2>
           <p className="mt-4 text-[1.1rem] text-tinta-suave">Todos los planes incluyen evaluación psicológica e informe firmado.</p>
-          <p className="mt-5 inline-block rounded-2xl bg-amarillo px-6 py-3 font-display text-[1.9rem] leading-tight font-extrabold text-[#2a0b3f] border-[2.5px] border-[#2a0b3f] shadow-[5px_5px_0_#59167d]">Separa con {sitio.separacion} soles tu primera sesión</p>
+          <p className="mt-5 inline-block rounded-2xl bg-amarillo px-6 py-3 font-display text-[1.4rem] sm:text-[1.7rem] text-balance leading-tight font-extrabold text-[#2a0b3f] border-[2.5px] border-[#2a0b3f] shadow-[5px_5px_0_#59167d]">Separa con S/&nbsp;{sitio.separacion.toFixed(2)} tu primera sesión y se descuenta del plan que elijas</p>
         </div>
         <div className="mt-14 grid gap-7 lg:mt-20 lg:grid-cols-3 lg:gap-5">
           {planes.map((p, i) => (
