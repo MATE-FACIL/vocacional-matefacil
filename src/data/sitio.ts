@@ -35,13 +35,18 @@ export type Audiencia = 'padres' | 'jovenes';
 
 export const audiencias: Record<Audiencia, {
   boton: string;
-  bajada: string;
+  /** Pregunta destacada sobre los párrafos de la portada */
+  gancho?: string;
+  bajada: string[];
+  /** Banner 1440 × 600 bajo los botones de la portada */
+  imagen?: { src: string; alt: string };
   tituloDudas: string;
   dudas: { p: string; r: string; sesion: string }[];
 }> = {
   padres: {
     boton: 'Soy padre o madre',
-    bajada: 'En cuatro sesiones con un psicólogo colegiado, tu hijo descubre qué carreras encajan con él, las verifica con información real y sale con un plan integral con alternativas claras de estudio.',
+    bajada: ['En sesiones de asesoría profesional vocacional con un psicólogo colegiado, tu hijo descubre qué carreras encajan con él, las verifica con información real y sale con un plan integral con alternativas claras de estudio.'],
+    imagen: { src: '/img/hero-familia.webp', alt: 'Madre acompañando a su hijo adolescente mientras escribe en un cuaderno frente a una laptop' },
     tituloDudas: 'Lo que se pregunta toda familia antes de postular',
     dudas: [
       { p: '¿Y si elige mal?', r: 'Compara sus intereses, habilidades y valores con cinco a ocho carreras reales antes de quedarse con tres finalistas.', sesion: 'Se trabaja en las sesiones 2 y 3' },
@@ -51,12 +56,17 @@ export const audiencias: Record<Audiencia, {
   },
   jovenes: {
     boton: 'Soy estudiante o egresado',
-    bajada: '¿Terminaste el colegio o estás en primer año de estudios? Tienes dudas. En cuatro sesiones con un psicólogo colegiado compara si seguir, cambiar o trasladarte de carrera, y sales con un plan integral con alternativas claras de estudio.',
+    gancho: '¿Terminaste el colegio o estás en los primeros años de la universidad? ¿Aún tienes dudas sobre qué carrera elegir o no te sientes a gusto con la que estudias?',
+    bajada: [
+      'En el servicio de orientación vocacional de Mate Fácil Academy, un psicólogo colegiado te asesora de inicio a fin para elegir la carrera que va con tu perfil, tus potencialidades y tus habilidades. También toma en cuenta las carreras con demanda en el mercado y las carreras emergentes.',
+      'Así sales con un plan integral y alternativas claras de estudio, que te dan la seguridad para tomar la mejor decisión para tu futuro profesional.',
+    ],
+    imagen: { src: '/img/hero-estudiante.webp', alt: 'Estudiante sonriente en su escritorio, con un cuaderno, una laptop y útiles de geometría' },
     tituloDudas: 'Lo que te preguntas cuando la carrera no convence',
     dudas: [
       { p: '¿Sigo, cambio o me traslado?', r: 'Primero se revisa el motivo de la duda. Después pones las tres salidas lado a lado, con lo que ganas y lo que cuesta cada una.', sesion: 'Se trabaja en las sesiones 1 y 4' },
       { p: '¿Perdí el tiempo?', r: 'Los cursos que disfrutaste y los que no son información. La entrevista los usa para armar tus primeras hipótesis vocacionales.', sesion: 'Se trabaja en la sesión 1' },
-      { p: '¿Y si vuelvo a dudar?', r: 'Tienes plan B y C escritos, y un contacto de seguimiento a los tres y a los seis meses para revisar cómo vas.', sesion: 'Después de la sesión 4' },
+      { p: '¿Y si vuelvo a dudar?', r: 'Tienes plan B y C escritos. Además, hay un contacto de seguimiento para revisar cómo vas: a los 60 días con el Plan Ruta y a los 30 días con el Plan Ruta Plus.', sesion: 'Después de la sesión 4' },
     ],
   },
 };
@@ -89,11 +99,11 @@ export const sesiones = [
 ] as const;
 
 export const entregables = [
-  { icono: 'informe', t: 'Informe psicológico firmado', d: 'El perfil con sus puntajes, explicado a la familia en la sesión 4.' },
+  { icono: 'informe', t: 'Informe psicológico firmado', d: 'El perfil con sus puntajes, explicado a la familia en la última sesión.' },
   { icono: 'ranking', t: 'Ranking de carreras', d: 'Sus opciones ordenadas, con tres finalistas.' },
   { icono: 'ficha', t: 'Fichas de cinco a ocho carreras', d: 'Con datos verificados en fuentes oficiales.' },
   { icono: 'ruta', t: 'Plan de carrera A, B y C', d: 'Firmado por el estudiante y la familia.' },
-  { icono: 'calendario', t: 'Seguimiento a los 3 y 6 meses', d: 'Para revisar el plan y los resultados de admisión.' },
+  { icono: 'calendario', t: 'Seguimiento al terminar', d: 'A los 60 días en el Plan Ruta y a los 30 días en el Plan Ruta Plus.' },
 ] as const;
 
 // Principios tomados del índice del libro de metodología de la investigación (caps. 2, 10 y 12)
@@ -111,10 +121,10 @@ export const planes: {
   color: string; recomendado?: boolean; pago: string; incluye: string[]; nota?: string; ficha: [string, string][];
 }[] = [
   {
-    id: 'brujula', nombre: 'Plan Brújula', precio: 420, sesiones: '3 sesiones', detalle: '120, 120 y 90 minutos (cinco horas y media en total)', color: 'innovator',
+    id: 'brujula', nombre: 'Plan Brújula', precio: 420, sesiones: '3 sesiones online', detalle: '120, 120 y 90 minutos (cinco horas y media en total)', color: 'innovator',
     para: 'Su hijo ya tiene opciones claras y quiere confirmarlas.',
     pago: 'Saldo de S/ 370 después de la separación.',
-    incluye: ['Informe psicológico firmado', 'Ranking y fichas de carreras', 'Exploración como tarea en casa', 'Plan A, B y C', 'Seguimiento a los 3 y 6 meses'],
+    incluye: ['Entrevista psicológica', 'Tests psicológicos de orientación vocacional', 'Informe psicológico firmado', 'Ranking y fichas de carreras', 'Exploración como tarea en casa', 'Plan A, B y C'],
     ficha: [
       ['¿Cómo se investigan las carreras?', 'El estudiante lo hace en casa, como tarea'],
       ['¿Cuándo participan los padres?', 'Sesión 3'],
@@ -123,10 +133,10 @@ export const planes: {
     ],
   },
   {
-    id: 'ruta', nombre: 'Plan Ruta', precio: 550, sesiones: '4 sesiones', detalle: '90, 120, 90 y 90 minutos (seis horas y media en total)', color: 'mate', recomendado: true,
+    id: 'ruta', nombre: 'Plan Ruta', precio: 550, sesiones: '4 sesiones online', detalle: '90, 120, 90 y 90 minutos (seis horas y media en total)', color: 'mate', recomendado: true,
     para: 'Su hijo todavía duda o quiere comparar carreras con ayuda. Es el plan indicado para la mayoría.',
     pago: 'Saldo de S/ 500 antes de la sesión 1, o en dos partes de S/ 250 (antes de la sesión 1 y antes de la sesión 3).',
-    incluye: ['Informe psicológico firmado', 'Ranking y fichas de carreras', 'Exploración guiada en sesión', 'Plan A, B y C', 'Seguimiento a los 3 y 6 meses'],
+    incluye: ['Entrevista psicológica', 'Tests psicológicos de orientación vocacional', 'Informe psicológico firmado', 'Ranking y fichas de carreras', 'Exploración guiada en sesión', 'Plan A, B y C', 'Seguimiento a los 60 días'],
     ficha: [
       ['¿Cómo se investigan las carreras?', 'En una sesión, junto con el psicólogo'],
       ['¿Cuándo participan los padres?', 'Sesión 1 y sesión 4'],
@@ -135,14 +145,14 @@ export const planes: {
     ],
   },
   {
-    id: 'ruta-plus', nombre: 'Plan Ruta Plus', precio: 690, sesiones: '4 sesiones y 1 sesión breve adicional', detalle: 'Igual que el Plan Ruta, más la sesión breve', color: 'future',
+    id: 'ruta-plus', nombre: 'Plan Ruta Plus', precio: 690, sesiones: '4 sesiones online y 1 sesión adicional', detalle: 'Igual que el Plan Ruta, más la sesión adicional', color: 'future',
     para: 'Su familia quiere apoyo también durante la postulación.',
     pago: 'Saldo de S/ 640 después de la separación.',
-    incluye: ['Todo lo del Plan Ruta', 'Una sesión breve incluida para activar el plan B o C', 'La familia puede participar en el replanteo'],
+    incluye: ['Entrevista psicológica', 'Tests psicológicos de orientación vocacional', 'Seguimiento a los 30 días', 'Todo lo demás del Plan Ruta', 'Una sesión incluida para activar el plan B o C', 'La familia puede participar en el replanteo'],
     ficha: [
       ['¿Cómo se investigan las carreras?', 'En una sesión, junto con el psicólogo'],
-      ['¿Cuándo participan los padres?', 'Sesión 1, sesión 4 y sesión breve si hace falta'],
-      ['Si la primera opción no resulta', 'Incluye la sesión breve para pasar a la segunda o tercera opción'],
+      ['¿Cuándo participan los padres?', 'Sesión 1, sesión 4 y sesión adicional si hace falta'],
+      ['Si la primera opción no resulta', 'Incluye la sesión adicional para pasar a la segunda o tercera opción'],
       ['Requisito', 'Ninguno'],
     ],
   },
@@ -150,23 +160,23 @@ export const planes: {
 
 export const etapas = ['4.º de secundaria', '5.º de secundaria', 'Terminó el colegio', 'Ya estudia una carrera'];
 
-// Áreas de la brújula del hero. Es una muestra para explorar, no una prueba.
+// Áreas de la brújula. Las carreras se escriben dentro de ella: hasta seis por área y de unos 22 caracteres. Es una muestra para explorar, no una prueba.
 export const areas = [
-  { id: 'salud', nombre: 'Salud', color: '#ff5c8a', icono: 'corazon', carreras: ['Medicina', 'Enfermería', 'Psicología', 'Nutrición'] },
-  { id: 'ingenieria', nombre: 'Ingeniería', color: '#2f80ed', icono: 'engranaje', carreras: ['Sistemas', 'Civil', 'Industrial', 'Mecatrónica'] },
-  { id: 'negocios', nombre: 'Negocios', color: '#f7941d', icono: 'grafico', carreras: ['Administración', 'Contabilidad', 'Economía', 'Marketing'] },
-  { id: 'arte', nombre: 'Arte y diseño', color: '#8e44ad', icono: 'pincel', carreras: ['Arquitectura', 'Diseño gráfico', 'Audiovisual', 'Música'] },
-  { id: 'sociedad', nombre: 'Sociales', color: '#0e9e9a', icono: 'balanza', carreras: ['Derecho', 'Comunicaciones', 'Trabajo social', 'Turismo'] },
-  { id: 'educacion', nombre: 'Educación', color: '#2bb673', icono: 'libro', carreras: ['Educación inicial', 'Primaria', 'Matemática', 'Idiomas'] },
+  { id: 'salud', nombre: 'Salud', color: '#d3611b', icono: 'corazon', carreras: ['Medicina', 'Enfermería', 'Odontología', 'Psicología', 'Nutrición', 'Obstetricia'] },
+  { id: 'ingenieria', nombre: 'Ingeniería', color: '#59167d', icono: 'engranaje', carreras: ['Industrial', 'Sistemas', 'Civil', 'Mecatrónica', 'Ambiental', 'Electrónica'] },
+  { id: 'negocios', nombre: 'Negocios', color: '#a86b00', icono: 'grafico', carreras: ['Administración', 'Contabilidad', 'Negocios internacionales', 'Economía', 'Marketing', 'Finanzas'] },
+  { id: 'arte', nombre: 'Arte y diseño', color: '#8e44ad', icono: 'pincel', carreras: ['Arquitectura', 'Diseño gráfico', 'Diseño de interiores', 'Audiovisual', 'Música', 'Diseño de modas'] },
+  { id: 'sociedad', nombre: 'Sociales', color: '#a3420c', icono: 'balanza', carreras: ['Derecho', 'Comunicaciones', 'Trabajo social', 'Turismo', 'Sociología', 'Ciencia política'] },
+  { id: 'educacion', nombre: 'Educación', color: '#2a0b3f', icono: 'libro', carreras: ['Educación inicial', 'Primaria', 'Matemática', 'Idiomas', 'Educación especial', 'Educación física'] },
 ] as const;
 
 export const faqs = [
-  { p: '¿Cuánto cuesta la orientación vocacional en Mate Fácil Academy?', r: 'El Plan Brújula cuesta S/ 420 por tres sesiones y requiere una evaluación inicial de preparación. Ruta cuesta S/ 550 por cuatro sesiones y Ruta Plus, S/ 690 con una sesión breve adicional de replanteo. La separación de S/ 50.00 se descuenta del total.' },
+  { p: '¿Cuánto cuesta la orientación vocacional en Mate Fácil Academy?', r: 'El Plan Brújula cuesta S/ 420 por tres sesiones y requiere una evaluación inicial de preparación. Ruta cuesta S/ 550 por cuatro sesiones y Ruta Plus, S/ 690 con una sesión adicional de replanteo. La separación de S/ 50.00 se descuenta del total.' },
   { p: '¿En qué se diferencia de un test vocacional gratis?', r: 'Un test en línea entrega una lista de áreas en unos minutos y sirve para empezar a pensar. El programa de orientación vocacional de Mate Fácil Academy incluye entrevista, pruebas estandarizadas y todo lo que viene después.' },
   { p: '¿Las sesiones son virtuales o presenciales?', r: 'Por ahora son virtuales, por Google Meet o Zoom. Por el momento no hay sesiones presenciales. Coordinamos los horarios por WhatsApp.' },
   { p: '¿Cuánto dura todo el proceso?', r: 'Todo el proceso dura alrededor de un mes, de tres a cuatro semanas. Las tres primeras sesiones son una por semana, y la cuarta llega una o dos semanas después de la tercera. En el Plan Ruta son unas seis horas y media de atención directa.' },
   { p: '¿Cómo funciona la separación de S/ 50.00?', r: 'Con S/ 50.00 reservas tu cupo. Ese monto no es un descuento: se descuenta del precio total del plan. Antes de que pagues te enviamos por WhatsApp las condiciones por escrito: plazo para el saldo y qué ocurre con la separación si decides no continuar.' },
   { p: '¿Cuándo participan los padres?', r: 'En la sesión 1, al inicio y al cierre, y en la segunda parte de la sesión final, cuando se entrega el informe y se arma el plan. Si el joven es mayor de edad, la participación de la familia se acuerda con él.' },
   { p: '¿Quién atiende las sesiones?', r: 'Un psicólogo colegiado. Puedes pedirnos su nombre y número de colegiatura por WhatsApp antes de separar tu cupo.' },
-  { p: '¿Qué pasa si mi hijo sigue con dudas al terminar?', r: 'El plan incluye alternativas B y C por escrito, y hay un contacto de seguimiento a los tres y a los seis meses. Con el Plan Ruta Plus también tienes una sesión breve para replantear.' },
+  { p: '¿Qué pasa si mi hijo sigue con dudas al terminar?', r: 'Todos los planes incluyen alternativas B y C por escrito. Además, hay un contacto de seguimiento a los 60 días con el Plan Ruta y a los 30 días con el Plan Ruta Plus, que también incluye una sesión adicional para replantear.' },
 ];

@@ -3,7 +3,7 @@ import {sitio,planes,faqs,sesiones,metodo,entregables,audiencias} from '@/data/s
 export const dynamic='force-static';
 export function GET(){
  const partes=['# Orientación Vocacional | '+sitio.nombre,sitio.url+'/',definicion,
- ...Object.values(audiencias).flatMap(a=>[a.bajada,...a.dudas.map(d=>d.p+' '+d.r)]),
+ ...Object.values(audiencias).flatMap(a=>[...(a.gancho?[a.gancho]:[]),...a.bajada,...a.dudas.map(d=>d.p+' '+d.r)]),
  '## Sesiones del Plan Ruta',...sesiones.map(s=>[s.nombre,s.minutos,s.que,s.familia,s.producto].join(' · ')),
  ...[...metodo,...entregables].map(m=>m.t+' — '+m.d),
  '## Planes en Perú',...planes.map(p=>[p.nombre,'S/ '+p.precio,p.sesiones,p.detalle,p.para,...p.incluye,p.nota].filter(Boolean).join(' · ')),

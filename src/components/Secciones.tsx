@@ -5,14 +5,14 @@ import BotonSeparar from './BotonSeparar';
 import Dibujo from './Dibujo';
 import Icono from './Icono';
 
-const tono: Record<string, string> = { explorer: '#2bb673', innovator: '#2f80ed', creator: '#f7941d', future: '#8e44ad', mate: '#0e9e9a' };
+const tono: Record<string, string> = { explorer: '#d3611b', innovator: '#8e44ad', creator: '#a86b00', future: '#59167d', mate: '#59167d' };
 const ordinales = ['1ra', '2da', '3ra', '4ta'];
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
 export function Cinta() {
-  const items = ['Virtual por Google Meet o Zoom', 'Psicólogo colegiado', 'Informe firmado', 'Plan A, B y C', 'Fuentes oficiales', 'Seguimiento a los 3 y 6 meses'];
+  const items = ['Virtual por Google Meet o Zoom', 'Psicólogo colegiado', 'Informe firmado', 'Plan A, B y C', 'Fuentes oficiales'];
   return (
-    <div className="overflow-hidden bg-amarillo py-3.5">
+    <div className="overflow-hidden border-y-[2.5px] border-tinta bg-amarillo py-3.5 text-[#2a0b3f]">
       <div className="cinta flex w-max font-display text-xl font-extrabold">
         {[0, 1].map((v) => (
           <ul key={v} aria-hidden={v === 1} className="flex shrink-0">
@@ -26,9 +26,12 @@ export function Cinta() {
   );
 }
 
+// Icono de lo que se lleva en cada sesión
+const iconosProducto = ['lupa', 'grafico', 'ranking', 'informe'] as const;
+
 export function Sesiones() {
   return (
-    <section id="sesiones" className="seccion bg-suave">
+    <section id="sesiones" className="seccion fondo-crema">
       <div className="contenedor">
         <div data-ap className="grid items-end gap-4 lg:grid-cols-[1.2fr_.8fr] lg:gap-12">
           <h2 className="titulo">Cuatro sesiones, y cada una termina con algo en la mano</h2>
@@ -36,9 +39,9 @@ export function Sesiones() {
         </div>
         <ol className="recorrido mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {sesiones.map((s, i) => (
-            <li key={s.n} data-ap style={vars({ '--d': i, '--t': tono[s.color] })}>
+            <li key={s.n} data-ap className="con-tono" style={vars({ '--d': i, '--t': tono[s.color] })}>
               <article className="borde tarjeta flex h-full flex-col overflow-hidden rounded-3xl bg-white">
-                <p className="px-5 pt-4 font-display text-2xl font-extrabold" style={{ color: tono[s.color] }}>{ordinales[i]} Sesión</p>
+                <p className="px-5 pt-4 font-display text-2xl font-extrabold" style={{ color: 'var(--tono)' }}>{ordinales[i]} Sesión</p>
                 <div className="escena"><Dibujo nombre={s.nombre.toLowerCase()} /></div>
                 <div className="flex grow flex-col p-5 pt-0">
                   <span className="numero" aria-hidden="true">{s.n}</span>
@@ -48,7 +51,10 @@ export function Sesiones() {
                     <li className="flex gap-2"><Icono nombre="reloj" /> {s.minutos}</li>
                     <li className="flex gap-2"><Icono nombre="familia" /> {s.familia}</li>
                   </ul>
-                  <p className="se-lleva mt-auto rounded-2xl p-3.5 text-[.95rem] leading-snug"><b className="block font-extrabold">Se lleva</b>{s.producto}</p>
+                </div>
+                <div className="se-lleva">
+                  <p className="se-lleva__rotulo">Se lleva</p>
+                  <p className="se-lleva__texto"><span aria-hidden="true"><Icono nombre={iconosProducto[i]} className="size-6" /></span>{s.producto}</p>
                 </div>
               </article>
             </li>
@@ -77,7 +83,7 @@ const firmas = [
 
 export function Resultado() {
   return (
-    <section id="resultado" className="seccion overflow-hidden">
+    <section id="resultado" className="seccion fondo-lila overflow-hidden">
       <div className="contenedor grid items-center gap-14 lg:grid-cols-2">
         <figure className="relative mx-auto w-full max-w-xl">
           <div data-ap className="hoja borde rounded-3xl bg-white p-5 sm:-rotate-2 sm:p-7 sm:pb-12">
@@ -118,7 +124,7 @@ export function Resultado() {
           <figcaption className="mt-7 text-center text-sm text-tinta-suave">Ejemplo ilustrativo. No corresponde a una persona real.</figcaption>
         </figure>
         <div>
-          <h2 data-ap className="titulo">Lo que la familia recibe al final</h2>
+          <h2 data-ap className="titulo">Informe que la familia recibe al final</h2>
           <ul className="mt-8 grid gap-1">
             {entregables.map((e, i) => (
               <li key={e.t} data-ap style={vars({ '--d': i })} className="flex gap-4 border-b border-tinta/10 py-3.5 last:border-0">
@@ -134,9 +140,9 @@ export function Resultado() {
 }
 
 const vias = [
-  { t: 'Lo que cuenta', d: 'Entrevista, metas y valores', c: '#ff5c8a', i: 'charla' },
-  { t: 'Lo que miden las pruebas', d: 'Intereses, habilidades y hábitos', c: '#2f80ed', i: 'grafico' },
-  { t: 'Lo que dicen los datos', d: 'Carreras, instituciones y licencias', c: '#2bb673', i: 'lupa' },
+  { t: 'Lo que cuenta', d: 'Entrevista, metas y valores', c: '#d3611b', i: 'charla' },
+  { t: 'Lo que miden las pruebas', d: 'Intereses, habilidades y hábitos', c: '#a874d4', i: 'grafico' },
+  { t: 'Lo que dicen los datos', d: 'Carreras, instituciones y licencias', c: '#a86b00', i: 'lupa' },
 ];
 const cauces = ['M0 50C80 50 60 170 158 170', 'M0 170H158', 'M0 290C80 290 60 170 158 170'];
 
@@ -145,8 +151,8 @@ export function Metodo() {
     <section id="metodo" className="noche seccion relative overflow-hidden bg-tinta text-white">
       <div className="contenedor relative">
         <div data-ap>
-          <h2 className="titulo max-w-4xl">Elegir carrera con el método de una buena investigación</h2>
-          <p className="mt-5 max-w-3xl text-[1.1rem] text-[#c9d1e6]">Un estudio serio parte de una pregunta, reúne evidencia de varias fuentes y después concluye. Aplicamos ese mismo orden a la decisión de carrera.</p>
+          <h2 className="titulo max-w-4xl">Elegir una carrera profesional con una metodología seria da buenos resultados</h2>
+          <p className="mt-5 max-w-3xl text-[1.1rem] text-[#d9c8ea]">Un estudio serio parte de una pregunta, reúne evidencias de varias fuentes (en este caso, de la familia, del estudiante, del mercado y de las tendencias) y después concluye. Aplicamos ese mismo orden para que el estudiante decida qué carrera profesional elegir.</p>
         </div>
 
         <div className="mt-12 grid items-center gap-5 lg:grid-cols-[1.1fr_160px_.9fr] lg:gap-0">
@@ -154,7 +160,7 @@ export function Metodo() {
             {vias.map((v, i) => (
               <li key={v.t} data-ap="izq" style={vars({ '--d': i })} className="flex items-center gap-4 rounded-3xl border border-white/15 bg-white/8 p-4">
                 <span className="grid size-14 shrink-0 place-items-center rounded-2xl text-white" style={{ background: v.c }}><Icono nombre={v.i} className="size-7" /></span>
-                <p className="leading-snug"><b className="block font-display text-[1.35rem] leading-tight font-extrabold">{v.t}</b><span className="text-[#c9d1e6]">{v.d}</span></p>
+                <p className="leading-snug"><b className="block font-display text-[1.35rem] leading-tight font-extrabold">{v.t}</b><span className="text-[#d9c8ea]">{v.d}</span></p>
               </li>
             ))}
           </ul>
@@ -162,8 +168,8 @@ export function Metodo() {
             {cauces.map((d, i) => <path key={d} className="cauce" d={d} fill="none" stroke={vias[i].c} strokeWidth="4" strokeLinecap="round" />)}
           </svg>
           <Icono nombre="flecha" className="mx-auto size-10 rotate-90 text-amarillo lg:hidden" />
-          <div data-ap="pop" style={vars({ '--d': 3 })} className="rounded-3xl bg-amarillo px-6 pt-4 pb-6 text-center text-[#16213a]">
-            <Dibujo nombre="podio" className="mx-auto w-full max-w-64 overflow-hidden! border-b-[3px] border-[#16213a]" />
+          <div data-ap="pop" style={vars({ '--d': 3 })} className="rounded-3xl bg-amarillo px-6 pt-4 pb-6 text-center text-[#2a0b3f]">
+            <Dibujo nombre="podio" className="mx-auto w-full max-w-64 overflow-hidden! border-b-[3px] border-[#2a0b3f]" />
             <p className="mt-4 font-display text-[1.9rem] leading-none font-extrabold">Tres carreras finalistas</p>
             <p className="mt-2 leading-snug">y una matriz de decisión para compararlas</p>
           </div>
@@ -173,11 +179,11 @@ export function Metodo() {
           {metodo.map((m, i) => (
             <li key={m.t} data-ap style={vars({ '--d': i % 2 })} className="flex gap-4">
               <Icono nombre={m.icono} className="mt-0.5 size-8 text-amarillo" />
-              <div><h3 className="text-[1.4rem]">{m.t}</h3><p className="mt-1.5 text-[#c9d1e6]">{m.d}</p></div>
+              <div><h3 className="text-[1.4rem]">{m.t}</h3><p className="mt-1.5 text-[#d9c8ea]">{m.d}</p></div>
             </li>
           ))}
         </ul>
-        <p data-ap className="mt-10 border-t border-white/20 pt-6 text-[#c9d1e6]"><b className="font-extrabold text-white">¿Y la inteligencia artificial?</b> Ayuda a buscar información, pero también puede inventar datos. Por eso cada carrera se confirma en su fuente oficial y el informe lo firma un psicólogo.</p>
+        <p data-ap className="mt-10 border-t border-white/20 pt-6 text-[#d9c8ea]"><b className="font-extrabold text-white">¿Y la inteligencia artificial?</b> Ayuda a buscar información, pero también puede inventar datos. Por eso cada carrera se confirma en su fuente oficial y el informe lo firma un psicólogo.</p>
       </div>
     </section>
   );
@@ -188,14 +194,14 @@ export function Planes() {
     <section id="planes" className="seccion fondo-hero">
       <div className="contenedor">
         <div data-ap className="mx-auto max-w-3xl text-center">
-          <h2 className="titulo">Elige el acompañamiento que tu familia necesita</h2>
+          <h2 className="titulo">Elige el plan de orientación vocacional que más se adapte a ti</h2>
           <p className="mt-4 text-[1.1rem] text-tinta-suave">Todos los planes incluyen evaluación psicológica e informe firmado.</p>
-          <p className="mt-5 inline-block rounded-2xl bg-amarillo px-6 py-3 font-display text-[1.9rem] leading-tight font-extrabold text-[#16213a] shadow-[4px_4px_0_#c0264f]">Separas con S/ {sitio.separacion.toFixed(2)} y se descuentan del total.</p>
+          <p className="mt-5 inline-block rounded-2xl bg-amarillo px-6 py-3 font-display text-[1.9rem] leading-tight font-extrabold text-[#2a0b3f] border-[2.5px] border-[#2a0b3f] shadow-[5px_5px_0_#59167d]">Separa con {sitio.separacion} soles tu primera sesión</p>
         </div>
         <div className="mt-14 grid gap-7 lg:mt-20 lg:grid-cols-3 lg:gap-5">
           {planes.map((p, i) => (
             <article key={p.id} data-ap style={vars({ '--d': i, '--t': tono[p.color] })} className={`borde tarjeta relative flex flex-col rounded-3xl bg-white p-6 sm:p-7 ${p.recomendado ? 'plan-top max-lg:order-first lg:-my-5 lg:py-12' : ''}`}>
-              {p.recomendado && <span className="absolute -top-4 left-6 rounded-full bg-amarillo px-4 py-1 text-[.9rem] font-extrabold shadow-md">Recomendado</span>}
+              {p.recomendado && <span className="absolute -top-4 left-6 -rotate-2 rounded-full border-[2.5px] border-tinta bg-amarillo px-4 py-1 text-[.95rem] font-extrabold">Recomendado</span>}
               <div className="flex items-start justify-between gap-3">
                 <h3 className="pt-2 text-[1.65rem]">{p.nombre}</h3>
                 <span className="escena escena--chica"><Dibujo nombre={p.id} /></span>
@@ -215,7 +221,7 @@ export function Planes() {
               )}
               {p.nota && <p className="mb-5 rounded-2xl bg-suave p-3.5 text-[.9rem] leading-snug">{p.nota}</p>}
               <div className="mt-auto">
-                <a href={whatsappPlan(p.nombre, p.precio)} target="_blank" rel="noopener" className="btn w-full bg-rosa py-4! text-[1.05rem] text-white">Separar {p.nombre}</a>
+                <a href={whatsappPlan(p.nombre, p.precio)} target="_blank" rel="noopener" className={`btn w-full py-4! text-[1.05rem] ${p.recomendado ? 'bg-amarillo text-[#2a0b3f]' : 'bg-rosa text-white'}`}>Separar {p.nombre}</a>
               </div>
             </article>
           ))}
@@ -227,13 +233,13 @@ export function Planes() {
 
 export function Preguntas() {
   return (
-    <section id="preguntas" className="seccion">
+    <section id="preguntas" className="seccion fondo-lila">
       <div className="contenedor grid gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
         <div data-ap className="lg:sticky lg:top-28 lg:self-start">
           <h2 className="titulo">Preguntas frecuentes</h2>
           <p className="mt-4 mb-6 text-tinta-suave">¿Te queda otra duda? Escríbenos y la conversamos antes de que separes.</p>
           <a href={whatsappLink('Hola, tengo una pregunta sobre el programa de Orientación Vocacional.')} target="_blank" rel="noopener" className="btn bg-white"><Icono nombre="whatsapp" /> Pregunta por WhatsApp</a>
-          <div className="escena mt-8 max-w-sm rounded-3xl max-lg:hidden" style={vars({ '--t': '#2f80ed' })}><Dibujo nombre="duda" /></div>
+          <div className="escena mt-8 max-w-sm rounded-3xl max-lg:hidden" style={vars({ '--t': '#8e44ad' })}><Dibujo nombre="duda" /></div>
         </div>
         <div className="grid content-start gap-3">
           {faqs.map((f, i) => (
@@ -271,7 +277,7 @@ export function Cierre() {
 
 export function Pie({ base = '' }: { base?: string }) {
   return (
-    <footer className="bg-tinta pt-14 pb-28 text-[.98rem] text-[#c9d1e6] sm:pb-8">
+    <footer className="bg-tinta pt-14 pb-28 text-[.98rem] text-[#d9c8ea] sm:pb-8">
       <div className="contenedor">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div className="sm:max-lg:col-span-2">

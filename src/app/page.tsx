@@ -1,6 +1,7 @@
 import Animador from '@/components/Animador';
 import Guias from '@/components/Guias';
 import BarraMovil from '@/components/BarraMovil';
+import Brujula from '@/components/Brujula';
 import { Proveedor } from '@/components/Contexto';
 import Dudas from '@/components/Dudas';
 import Hero from '@/components/Hero';
@@ -34,6 +35,7 @@ export default function Pagina() {
       <main>
         <Hero />
         <Cinta />
+        <Brujula />
         <Guias />
         <Dudas />
         <Sesiones />

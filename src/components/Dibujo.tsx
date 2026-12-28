@@ -3,8 +3,8 @@ import { trazo } from './Icono';
 
 // Dibujos propios en SVG, con el trazo de la brújula de la portada. Las animaciones están en estilo.css (d-*).
 // Un elemento con clase d-* no lleva atributo transform: el CSS lo pisaría. Para ubicarlo se envuelve en otro <g>.
-const N = '#16213a';
-const C = { teal: '#0e9e9a', rosa: '#ff5c8a', sol: '#ffd23f', naranja: '#f7941d', azul: '#2f80ed', morado: '#8e44ad', verde: '#2bb673', papel: '#fff', gris: '#d7e0ea' };
+const N = '#2a0b3f';
+const C = { teal: '#59167d', rosa: '#d3611b', sol: '#ffd200', naranja: '#f08a4b', azul: '#8e44ad', morado: '#a874d4', verde: '#c98a12', papel: '#fff', gris: '#e2d8ec' };
 const PIEL = ['#f0c29c', '#cf9468'];
 
 function Icono({ n, x, y, e = 1, color = '#fff' }: { n: string; x: number; y: number; e?: number; color?: string }) {
@@ -84,7 +84,7 @@ const escenas: Record<string, { caja: string; dibujo: ReactNode }> = {
           <rect x="112" y="28" width="76" height="34" rx="12" fill={C.sol} />
           {[0, 1, 2, 3].map((i) => (
             <g key={i}>
-              <rect x="90" y={86 + i * 42} width="26" height="26" rx="7" fill={i < 3 ? '#dff5ea' : '#fff'} />
+              <rect x="90" y={86 + i * 42} width="26" height="26" rx="7" fill={i < 3 ? '#fff4d1' : '#fff'} />
               {i < 3 && <path className="d-traza" style={{ animationDelay: `${0.4 + i * 0.3}s` }} pathLength={1} d={`M96 ${99 + i * 42}l6 6 12-15`} fill="none" stroke={C.verde} strokeWidth="5" />}
               <path d={`M130 ${94 + i * 42}h76M130 ${106 + i * 42}h${[50, 64, 40, 58][i]}`} fill="none" stroke={C.gris} strokeWidth="6" />
             </g>
@@ -94,7 +94,7 @@ const escenas: Record<string, { caja: string; dibujo: ReactNode }> = {
           <g className="d-flota">
             <circle r="72" fill="#fff" />
             <path d="M0 -52L45 -26V26L0 52L-45 26V-26zM0 -26L22 -13V13L0 26L-22 13V-13z" fill="none" stroke={C.gris} strokeWidth="3" />
-            <path className="d-late" d="M0 -46L32 -18L38 22L0 24L-26 15L-40 -23z" fill="#ff5c8a88" stroke={C.rosa} />
+            <path className="d-late" d="M0 -46L32 -18L38 22L0 24L-26 15L-40 -23z" fill="#d3611b88" stroke={C.rosa} />
           </g>
         </g>
         <Lapiz x={262} y={268} />
@@ -122,13 +122,13 @@ const escenas: Record<string, { caja: string; dibujo: ReactNode }> = {
     caja: '0 0 400 300',
     dibujo: (
       <>
-        <Globo x={42} y={26} w={96} h={56} color="#ffe8f0"><Icono n="corazon" x={48} y={28} e={1.5} color={C.rosa} /></Globo>
+        <Globo x={42} y={26} w={96} h={56} color="#ffeadc"><Icono n="corazon" x={48} y={28} e={1.5} color={C.rosa} /></Globo>
         <Globo x={250} y={18} w={106} h={60} izq><path d="M20 22h64M20 38h42" fill="none" stroke={C.gris} strokeWidth="7" /></Globo>
         <Persona x={122} y={138} e={1.45} ropa={C.teal} largo pelo="#5b3a29" />
         <Persona x={284} y={142} e={1.4} ropa={C.sol} />
         <rect x="24" y="222" width="352" height="26" rx="10" fill="#d99a5b" />
         <path d="M56 248v60M344 248v60" fill="none" strokeWidth="10" />
-        <path d="M166 222l10-50h76l10 50z" fill="#eaf1f8" /><circle cx="214" cy="198" r="6" fill={C.azul} />
+        <path d="M166 222l10-50h76l10 50z" fill="#f1e6fa" /><circle cx="214" cy="198" r="6" fill={C.azul} />
         <g transform="translate(66 206)"><ellipse cy="10" rx="18" ry="7" fill={C.sol} /><ellipse cy="2" rx="18" ry="7" fill={C.sol} /><ellipse className="d-salta" cy="-6" rx="18" ry="7" fill={C.sol} /></g>
         <path d="M318 222v-20h22v20zM340 206h6a5 5 0 0 1 0 11h-6" fill={C.rosa} />
       </>
@@ -209,7 +209,7 @@ const escenas: Record<string, { caja: string; dibujo: ReactNode }> = {
     caja: '0 0 260 150',
     dibujo: (
       <>
-        <rect x="42" y="22" width="86" height="116" rx="14" fill={C.teal} /><rect x="54" y="34" width="62" height="26" rx="6" fill="#e3f7ef" /><Letra x={85} y={54} t="S/" s={18} />
+        <rect x="42" y="22" width="86" height="116" rx="14" fill={C.teal} /><rect x="54" y="34" width="62" height="26" rx="6" fill="#f1e6fa" /><Letra x={85} y={54} t="S/" s={18} />
         {[0, 1, 2].flatMap((f) => [0, 1, 2].map((c) => <circle key={`${f}${c}`} cx={64 + c * 21} cy={76 + f * 21} r="6.500" fill={f === 2 && c === 2 ? C.rosa : '#fff'} strokeWidth="3" />))}
         {[0, 1, 2, 3, 4].map((i) => <ellipse key={i} cx="180" cy={130 - i * 13} rx="34" ry="11" fill={C.sol} />)}
         <ellipse className="d-salta" cx="180" cy="62" rx="34" ry="11" fill={C.sol} />
@@ -254,7 +254,7 @@ const escenas: Record<string, { caja: string; dibujo: ReactNode }> = {
   // ——— Planes ———
   brujula: {
     caja: '0 0 110 90',
-    dibujo: <><circle cx="55" cy="46" r="36" fill="#fff" /><circle cx="55" cy="46" r="25" fill="#e3eefd" stroke="none" /><g transform="translate(55 46)"><g className="d-norte"><path d="M0 -24L7 0H-7z" fill={C.rosa} /><path d="M0 24L7 0H-7z" fill="#fff" /></g></g></>,
+    dibujo: <><circle cx="55" cy="46" r="36" fill="#fff" /><circle cx="55" cy="46" r="25" fill="#f1e6fa" stroke="none" /><g transform="translate(55 46)"><g className="d-norte"><path d="M0 -24L7 0H-7z" fill={C.rosa} /><path d="M0 24L7 0H-7z" fill="#fff" /></g></g></>,
   },
   ruta: {
     caja: '0 0 110 90',

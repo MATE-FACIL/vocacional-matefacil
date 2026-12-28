@@ -27,20 +27,20 @@ await Promise.all(slugs.map(async (slug) => {
   const p = await navegador.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce', javaScriptEnabled: false }); // sin JS: React no repone la página ni quita las fuentes
   await p.goto(slug ? `${base}/${slug}/` : `${base}/`, { waitUntil: 'networkidle' });
   await p.evaluate((esGuia) => {
-    const tono = esGuia ? getComputedStyle(document.querySelector('main')).getPropertyValue('--t') : '#006961';
+    const tono = esGuia ? getComputedStyle(document.querySelector('main')).getPropertyValue('--t') : '#59167d';
     const titulo = esGuia ? document.querySelector('h1').textContent : 'Orientación Vocacional en Perú';
     const etiqueta = esGuia ? document.querySelector('.tipo').textContent : '';
     const apoyo = esGuia ? '' : 'Sesiones con psicólogo colegiado, informe firmado y plan A, B y C';
-    const dibujo = document.querySelector(esGuia ? '.escena--grande svg' : '#inicio svg[viewBox="0 0 400 400"]').outerHTML;
+    const dibujo = document.querySelector(esGuia ? '.escena--grande svg' : '#brujula svg[viewBox="0 0 400 400"]').outerHTML;
     document.body.innerHTML = `
-      <div style="width:1200px;height:630px;display:grid;grid-template-columns:1fr 500px;background:#fff;color:#16213a">
+      <div style="width:1200px;height:630px;display:grid;grid-template-columns:1fr 500px;background:#fff;color:#2a0b3f">
         <div style="padding:52px 24px 52px 64px;display:flex;flex-direction:column">
           <div style="display:flex;gap:18px;align-items:center"><img src="/logo-matefacil.webp" style="height:104px">
-            <b class="font-display" style="font-size:29px;line-height:1.08;font-weight:800">Orientación<br><span style="color:#006961">Vocacional</span></b></div>
+            <b class="font-display" style="font-size:29px;line-height:1.08;font-weight:800">Orientación<br><span style="color:#59167d">Vocacional</span></b></div>
           <div style="margin:auto 0">
             ${etiqueta ? `<span style="display:inline-block;background:${tono};color:#fff;border-radius:99px;padding:8px 22px;font-size:25px;font-weight:800;margin-bottom:20px"></span>` : ''}
             <h1 class="font-display" style="font-size:${titulo.length > 38 ? 58 : 66}px;line-height:1.04;letter-spacing:-.035em;font-weight:800;text-wrap:balance"></h1>
-            ${apoyo ? '<p style="font-size:28px;line-height:1.35;margin-top:22px;color:#4b5675;font-weight:700"></p>' : ''}
+            ${apoyo ? '<p style="font-size:28px;line-height:1.35;margin-top:22px;color:#5a4a6e;font-weight:700"></p>' : ''}
           </div>
           <span style="font-size:24px;font-weight:800;color:${tono}">vocacional.matefacilacademy.org</span>
         </div>

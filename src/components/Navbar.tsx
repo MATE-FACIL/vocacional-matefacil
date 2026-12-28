@@ -69,7 +69,7 @@ export default function Navbar({ base = '', actual }: { base?: string; actual?: 
   const irAlFormulario = () => { setMenu(false); setTimeout(separar, 60); };
 
   return (
-    <header ref={cabecera} className={`sticky top-0 z-50 border-b-[2.5px] border-tinta bg-white transition-shadow ${conScroll ? 'shadow-[0_4px_0_#16213a]' : ''}`}>
+    <header ref={cabecera} className={`sticky top-0 z-50 border-b-[2.5px] border-tinta bg-white transition-shadow ${conScroll ? 'shadow-[0_4px_0_#2a0b3f]' : ''}`}>
       <div className="contenedor flex min-h-18 items-center gap-2">
         <a href={`${base}#inicio`} className="flex shrink-0 items-center gap-3" aria-label="Orientación Vocacional de Mate Fácil Academy, inicio">
           <Image src="/logo-matefacil.webp" alt="" width={295} height={360} priority className="my-1 h-14 w-auto sm:h-16" />
@@ -137,7 +137,7 @@ export default function Navbar({ base = '', actual }: { base?: string; actual?: 
           </div>
         </nav>
       )}
-      <div ref={progreso} aria-hidden="true" className="absolute inset-x-0 -bottom-[2.5px] h-1 origin-left bg-linear-to-r from-mate via-creator to-rosa" style={{ transform: 'scaleX(0)' }} />
+      <div ref={progreso} aria-hidden="true" className="absolute inset-x-0 -bottom-[2.5px] h-1 origin-left bg-linear-to-r from-mate via-explorer to-amarillo" style={{ transform: 'scaleX(0)' }} />
     </header>
   );
 }

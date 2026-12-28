@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
-/* Colores y tipografías de la web principal de Mate Fácil Academy */
+/* Línea gráfica de matefacilacademy.org: morado, naranja y amarillo del logo. «rosa» es el color de los botones principales */
 @theme {
-  --color-mate: #0e9e9a;
-  --color-mate-oscuro: #0b6b68;
-  --color-rosa: #ff5c8a;
-  --color-amarillo: #ffd23f;
-  --color-explorer: #2bb673;
-  --color-creator: #f7941d;
-  --color-innovator: #2f80ed;
-  --color-future: #8e44ad;
-  --color-tinta: #16213a;
-  --color-tinta-suave: #4b5675;
-  --color-suave: #f3f6ff;
+  --color-mate: #59167d;
+  --color-mate-oscuro: #4a0062;
+  --color-rosa: #59167d;
+  --color-amarillo: #ffd200;
+  --color-explorer: #d3611b;
+  --color-creator: #a86b00;
+  --color-innovator: #8e44ad;
+  --color-future: #59167d;
+  --color-tinta: #2a0b3f;
+  --color-tinta-suave: #5a4a6e;
+  --color-suave: #f7f1fc;
   --color-crema: #fffbea;
-  --shadow-sticker: 5px 5px 0 #16213a;
+  --shadow-sticker: 5px 5px 0 #2a0b3f;
 }
 
 @theme inline {
@@ -23,39 +23,39 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 6rem; scrollbar-color: #ffd23f #f3f6ff; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; scrollbar-color: #ffd200 #f7f1fc; }
   body { @apply bg-white font-sans text-[1.0625rem] leading-relaxed font-semibold text-tinta antialiased; overflow-x: clip; }
   h1, h2, h3 { @apply font-display font-extrabold tracking-tight text-balance; line-height: 1.05; }
   button, summary, label:has(input[type='radio']) { cursor: pointer; }
-  :focus-visible { outline: 3px solid #f7941d; outline-offset: 3px; }
-  ::selection { background: #ffd23f; color: #16213a; }
+  :focus-visible { outline: 3px solid #d3611b; outline-offset: 3px; }
+  ::selection { background: #ffd200; color: #2a0b3f; }
 }
 
 @utility contenedor { width: min(100% - 2 * clamp(16px, 4vw, 40px), 1200px); margin-inline: auto; }
-@utility borde { border: 2.5px solid #16213a; }
+@utility borde { border: 2.5px solid #2a0b3f; }
 @utility seccion { padding-block: clamp(4rem, 8vw, 6.5rem); }
 @utility titulo { font-size: clamp(2rem, 4.4vw, 3.25rem); }
 
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  padding: .8rem 1.3rem; border-radius: .9rem; border: 2.5px solid #16213a;
+  padding: .8rem 1.3rem; border-radius: .9rem; border: 2.5px solid #2a0b3f;
   font-weight: 800; line-height: 1.2; text-align: center;
-  box-shadow: 3px 3px 0 #16213a; transition: transform .15s, box-shadow .15s;
-  &:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #16213a; }
-  &:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #16213a; }
+  box-shadow: 3px 3px 0 #2a0b3f; transition: transform .15s, box-shadow .15s;
+  &:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #2a0b3f; }
+  &:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #2a0b3f; }
 }
 
 @utility campo {
-  width: 100%; min-height: 2.9rem; padding: .55rem .85rem; border: 2px solid #16213a; border-radius: .8rem;
+  width: 100%; min-height: 2.9rem; padding: .55rem .85rem; border: 2px solid #2a0b3f; border-radius: .8rem;
   background: #fff; font-weight: 700; font-size: 1rem;
-  &:focus-visible { outline: 3px solid #ffd23f; outline-offset: 1px; }
+  &:focus-visible { outline: 3px solid #ffd200; outline-offset: 1px; }
   &[aria-invalid='true'] { border-color: #c0264f; background: #fff5f8; }
 }
 
 .fondo-hero {
   background:
-    radial-gradient(55% 70% at 92% 12%, #ffe0ea, transparent 70%),
-    radial-gradient(50% 70% at 4% 96%, #d9f5ea, transparent 70%),
+    radial-gradient(55% 70% at 92% 12%, #fff4d1, transparent 70%),
+    radial-gradient(50% 70% at 4% 96%, #f1e6fa, transparent 70%),
     #fffbea;
 }
 

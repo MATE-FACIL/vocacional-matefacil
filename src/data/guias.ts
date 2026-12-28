@@ -4,11 +4,11 @@ export const fuentes = [
  ['Minedu · Consulta institutos licenciados','https://www.gob.pe/institucion/minedu/informes-publicaciones/4718331-lista-de-198-institutos-de-educacion-superior-licenciadas-por-minedu']
 ];
 
-export const definicion = 'La orientación vocacional es un proceso para elegir qué estudiar. Combina lo que te interesa, las habilidades que quieres desarrollar y tus prioridades con información sobre cursos, costos y trabajo cotidiano en cada profesión.';
+export const definicion = 'La orientación vocacional es un proceso para elegir qué carrera estudiar. Combina tus intereses, tus habilidades, tu perfil, lo que quieres desarrollar y tus prioridades con información sobre las carreras actuales y de tendencia.';
 
 export const guias = [
  {
- slug:'como-elegir-una-carrera', tono:'#006961', iconos:['bandera', 'libro', 'pincel'], tipo:'Secundaria', titulo:'¿Cómo elegir una carrera si me gustan varias?',
+ slug:'como-elegir-una-carrera', tono:'#59167d', iconos:['bandera', 'libro', 'pincel'], tipo:'Secundaria', titulo:'¿Cómo elegir una carrera si me gustan varias?',
  resumen:'Elige tres opciones y compara una semana de clases, un día de trabajo y el costo de estudiar cada una. Después prueba una actividad de la opción que menos conoces.',
  pasos:[
  ['Empieza por una experiencia concreta','Piensa en un proyecto que disfrutaste. Si organizaste una feria escolar, ¿te atrajo diseñar los afiches, calcular los gastos o presentar el proyecto? Anota qué repetirías incluso si nadie te calificara. Esa diferencia ayuda a elegir qué investigar.'],
@@ -17,7 +17,7 @@ export const guias = [
  ejercicio:'Dibuja tres columnas, una por carrera. En cada una escribe una tarea habitual, un curso difícil, el costo estimado del primer ciclo y una duda. Pon una fecha para resolver la duda antes de postular.'
  },
  {
- slug:'test-vocacional', tono:'#8c458e', iconos:['regla', 'corazon', 'charla'], tipo:'Evaluación', titulo:'¿Qué te dice un test vocacional?',
+ slug:'test-vocacional', tono:'#8e44ad', iconos:['regla', 'corazon', 'charla'], tipo:'Evaluación', titulo:'¿Qué te dice un test vocacional?',
  resumen:'Un test vocacional puede sugerir intereses que vale la pena explorar. Para decidir qué estudiar, contrasta el resultado con tus experiencias, las actividades de cada carrera y tus posibilidades.',
  pasos:[
  ['¿Qué mide el resultado?','Revisa si el instrumento pregunta por intereses, aptitudes o hábitos. Disfrutar de una actividad y dominarla son preguntas distintas. Si recibes un puntaje, pide que te expliquen la escala y con qué grupo se compara.'],
@@ -26,7 +26,7 @@ export const guias = [
  ejercicio:'Completa dos frases para cada resultado. «Esto encaja conmigo porque…» y «Todavía necesito comprobar…». La brújula de la portada muestra ejemplos de carreras y no calcula un perfil psicológico.'
  },
  {
- slug:'cambiar-de-carrera', tono:'#275bbd', iconos:['calendario', 'informe', 'ruta'], tipo:'Universitarios', titulo:'¿Me conviene cambiar de carrera o trasladarme?',
+ slug:'cambiar-de-carrera', tono:'#8a5700', iconos:['calendario', 'informe', 'ruta'], tipo:'Universitarios', titulo:'¿Me conviene cambiar de carrera o trasladarme?',
  resumen:'Identifica primero si la duda viene de las tareas de la profesión, de un curso difícil o de las condiciones de estudio. Compara seguir, trasladarte y cambiar antes de matricularte.',
  pasos:[
  ['Separa la carrera de la experiencia del ciclo','Durante una semana registra cuándo aparece la duda. Si disfrutas los proyectos pero el horario te impide trabajar, investiga otras modalidades. Si tampoco te atraen las tareas profesionales, conversa con alguien que ejerza en otra área.'],
@@ -35,7 +35,7 @@ export const guias = [
  ejercicio:'Antes del cierre de matrícula, reúne tu historial, una respuesta de la institución y una entrevista con un profesional. Si eres mayor de edad, acuerda con quién quieres compartir la decisión y el informe.'
  },
  {
- slug:'orientacion-vocacional-para-padres', tono:'#a34d09', iconos:['charla', 'casa', 'ficha'], tipo:'Familias', titulo:'¿Cómo ayudar a tu hijo a elegir qué estudiar?',
+ slug:'orientacion-vocacional-para-padres', tono:'#b04c10', iconos:['charla', 'casa', 'ficha'], tipo:'Familias', titulo:'¿Cómo ayudar a tu hijo a elegir qué estudiar?',
  resumen:'Pídele que explique qué le atrae de cada opción. Acuerden un presupuesto familiar y una tarea de exploración que pueda hacer por su cuenta antes de decidir.',
  pasos:[
  ['Cambia la pregunta de la conversación','En lugar de empezar por el nombre de una carrera, pregunta «¿Qué actividad te gustaría repetir cada semana?» y «¿Qué parte preferirías evitar?». Deja que el estudiante elija a quién entrevistar y qué quiere averiguar.'],

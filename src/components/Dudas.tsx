@@ -5,14 +5,14 @@ import { audiencias } from '@/data/sitio';
 import { usePagina } from './Contexto';
 import Dibujo from './Dibujo';
 
-const tonos = ['#ff5c8a', '#f7941d', '#0e9e9a'];
+const tonos = ['#d3611b', '#a86b00', '#59167d'];
 const dibujos = { padres: ['podio', 'puertas', 'monedas'], jovenes: ['caminos', 'reloj', 'calendario'] };
 
 export default function Dudas() {
   const { audiencia } = usePagina();
   const { tituloDudas, dudas } = audiencias[audiencia];
   return (
-    <section className="seccion">
+    <section className="seccion fondo-morado">
       <div className="contenedor">
         <h2 data-ap className="titulo max-w-3xl">{tituloDudas}</h2>
         <div className="mt-10 grid gap-5 lg:grid-cols-3">

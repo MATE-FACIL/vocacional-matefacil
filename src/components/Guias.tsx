@@ -26,7 +26,8 @@ export function Fuentes() {
 
 export default function Guias({ actual }: { actual?: string }) {
   return (
-    <section id="guias" className="contenedor seccion">
+    <section id="guias" className="seccion fondo-lila">
+      <div className="contenedor">
       <div data-ap>
         <h2 className="titulo">{actual ? 'Sigue explorando' : '¿Qué es la orientación vocacional?'}</h2>
         {!actual && <p className="intro">{definicion}</p>}
@@ -45,6 +46,7 @@ export default function Guias({ actual }: { actual?: string }) {
         ))}
       </div>
       {!actual && <Fuentes />}
+      </div>
     </section>
   );
 }
